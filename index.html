@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Lecture Summary & Quiz</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2c3e50;
+        --secondary: #3498db;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --success: #2ecc71;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+        color: var(--light);
+        line-height: 1.6;
+        min-height: 100vh;
+        padding-bottom: 2rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 1.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: var(--shadow);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-decoration: none;
+        color: white;
+        transition: var(--transition);
+      }
+
+      .logo:hover {
+        transform: translateY(-3px);
+      }
+
+      .logo-img {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(45deg, var(--secondary), var(--accent));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(to right, var(--secondary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: var(--light);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        padding: 8px 15px;
+        border-radius: 5px;
+      }
+
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 4rem 0;
+        background: rgba(0, 0, 0, 0.3);
+        margin: 2rem 0;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, var(--secondary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        color: #bdc3c7;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(to right, var(--secondary), var(--accent));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Content Sections */
+      .section {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: var(--secondary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-title i {
+        color: var(--accent);
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 1.5rem;
+      }
+
+      .summary-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 1.5rem;
+        transition: var(--transition);
+        border-left: 4px solid var(--secondary);
+      }
+
+      .summary-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .summary-card h3 {
+        color: var(--secondary);
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+      }
+
+      /* Quiz Styles */
+      .quiz-container {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .question-counter {
+        background: var(--secondary);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 50px;
+        font-weight: 600;
+      }
+
+      .question {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 2rem;
+      }
+
+      .option {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: var(--transition);
+        border: 2px solid transparent;
+      }
+
+      .option:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(5px);
+      }
+
+      .option.selected {
+        border-color: var(--secondary);
+        background: rgba(52, 152, 219, 0.1);
+      }
+
+      .quiz-controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+      }
+
+      .quiz-btn {
+        padding: 12px 25px;
+        background: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .quiz-btn:hover {
+        background: #2980b9;
+        transform: translateY(-3px);
+      }
+
+      .quiz-btn:disabled {
+        background: #7f8c8d;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .quiz-btn.next {
+        background: var(--accent);
+      }
+
+      .quiz-btn.next:hover {
+        background: #c0392b;
+      }
+
+      /* Results Section */
+      .results {
+        text-align: center;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        margin: 2rem 0;
+        display: none;
+      }
+
+      .results.show {
+        display: block;
+      }
+
+      .score {
+        font-size: 5rem;
+        font-weight: 700;
+        background: linear-gradient(to right, var(--secondary), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 1rem 0;
+      }
+
+      .score-text {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #bdc3c7;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 1.5rem 0;
+      }
+
+      .social-links a {
+        color: var(--light);
+        font-size: 1.5rem;
+        transition: var(--transition);
+      }
+
+      .social-links a:hover {
+        color: var(--secondary);
+        transform: translateY(-5px);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .section {
+          padding: 1.5rem;
+        }
+
+        .quiz-controls {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .quiz-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a
+            href="https://hema-elghazaly.github.io/Portfolio-Ebrahim_elghazaly./"
+            class="logo"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="logo-img">E.E</div>
+            <div class="logo-text">Ebrahim Elghazaly</div>
+          </a>
+          <div class="nav-links">
+            <a href="#summary">Summary</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#about">About</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <h1>Artificial Intelligence Lecture</h1>
+        <p>
+          Summary of key concepts from the AI lecture and a comprehensive quiz
+          to test your understanding
+        </p>
+        <a href="#quiz" class="btn"
+          >Take the Quiz <i class="fas fa-arrow-right"></i
+        ></a>
+      </section>
+
+      <section id="summary" class="section">
+        <h2 class="section-title">
+          <i class="fas fa-book-open"></i> Lecture Summary
+        </h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>What is AI?</h3>
+            <p>
+              The science of making machines that make rational decisions,
+              maximizing pre-defined goals through expected utility.
+            </p>
+          </div>
+          <div class="summary-card">
+            <h3>Rational Decisions</h3>
+            <p>
+              Rationality means maximally achieving pre-defined goals, expressed
+              in terms of utility of outcomes.
+            </p>
+          </div>
+          <div class="summary-card">
+            <h3>History of AI</h3>
+            <p>
+              From early models (1940s) to knowledge-based systems (1970-90) to
+              statistical approaches (1990-2012) and modern machine learning.
+            </p>
+          </div>
+          <div class="summary-card">
+            <h3>AI Applications</h3>
+            <p>
+              Natural language processing, computer vision, game agents,
+              robotics, and human-AI interaction.
+            </p>
+          </div>
+          <div class="summary-card">
+            <h3>Course Topics</h3>
+            <p>
+              Fast search/planning, adversarial search, reasoning under
+              uncertainty, Bayes' nets, decision theory, and machine learning.
+            </p>
+          </div>
+          <div class="summary-card">
+            <h3>Rational Agents</h3>
+            <p>
+              Agents perceive and act, selecting actions that maximize expected
+              utility based on their environment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <h2 class="section-title">
+          <i class="fas fa-question-circle"></i> AI Knowledge Quiz
+        </h2>
+        <p>
+          Test your understanding of the AI lecture with this 20-question quiz.
+          Select the best answer for each question.
+        </p>
+
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <div class="question-counter">
+              Question <span id="current-question">1</span> of 20
+            </div>
+            <div class="score-display">
+              Score: <span id="current-score">0</span>/20
+            </div>
+          </div>
+
+          <div class="question" id="question-text">
+            What is the technical definition of "rational" in the context of AI?
+          </div>
+
+          <div class="options" id="options-container">
+            <div class="option" data-value="0">Thinking like a human</div>
+            <div class="option" data-value="1">
+              Maximally achieving pre-defined goals
+            </div>
+            <div class="option" data-value="2">Following logical rules</div>
+            <div class="option" data-value="3">Learning from experience</div>
+          </div>
+
+          <div class="quiz-controls">
+            <button class="quiz-btn prev" id="prev-btn" disabled>
+              <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button class="quiz-btn next" id="next-btn">
+              Next <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="results" id="results-section">
+          <h2 class="section-title">
+            <i class="fas fa-trophy"></i> Quiz Complete!
+          </h2>
+          <div class="score" id="final-score">0/20</div>
+          <div class="score-text" id="score-message">
+            Keep studying to improve your AI knowledge!
+          </div>
+          <button class="btn" id="restart-btn">
+            Take Quiz Again <i class="fas fa-redo"></i>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="social-links">
+          <a
+            href="https://youtube.com/@ebrahim..elghazaly?si=T03mnrIaRxtri7Iu"
+            target="_blank"
+            ><i class="fab fa-youtube"></i
+          ></a>
+          <a href="https://www.facebook.com/ebrahim.elghazaly.1"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="https://www.linkedin.com/in/ebrahim-elghazaly-a34795349/"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a href="https://github.com/Hema-elghazaly"
+            ><i class="fab fa-github"></i
+          ></a>
+        </div>
+        <p>© 2023 Elghazaly Web. All rights reserved.</p>
+        <p>This content is for educational purposes only.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Quiz questions and answers
+      const quizData = [
+        {
+          question:
+            "What is the technical definition of 'rational' in the context of AI?",
+          options: [
+            "Thinking like a human",
+            "Maximally achieving pre-defined goals",
+            "Following logical rules",
+            "Learning from experience",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "According to the lecture, what would be a better title for the AI course?",
+          options: [
+            "Machine Learning Fundamentals",
+            "Computational Rationality",
+            "Intelligent Systems Design",
+            "Cognitive Computing",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does rationality concern in AI decision making?",
+          options: [
+            "The thought process behind decisions",
+            "Only what decisions are made",
+            "The complexity of algorithms",
+            "Human-like reasoning patterns",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which of these is NOT mentioned as a key lesson from studying the brain?",
+          options: [
+            "Memory (data) is key to decision making",
+            "Simulation (computation) is key to decision making",
+            "Brains are perfectly rational",
+            "Brains are not as modular as software",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "In which year was the term 'Artificial Intelligence' officially adopted?",
+          options: ["1943", "1950", "1956", "1965"],
+          correct: 2,
+        },
+        {
+          question: "What period is described as the 'AI Winter'?",
+          options: ["1940-1950", "1950-1970", "1970-1990", "1990-2012"],
+          correct: 2,
+        },
+        {
+          question:
+            "Which of these can AI currently do according to the lecture?",
+          options: [
+            "Unload any dishwasher in any home",
+            "Buy a week's worth of groceries at Berkeley Bowl",
+            "Win against the best humans at Go",
+            "Write an intentionally funny story",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "What technology is mentioned for converting text to speech?",
+          options: [
+            "Automatic Speech Recognition (ASR)",
+            "Text-to-Speech Synthesis (TTS)",
+            "Natural Language Processing (NLP)",
+            "Machine Translation (MT)",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which AI system famously beat world chess champion Garry Kasparov?",
+          options: ["AlphaGo", "Deep Blue", "Watson", "Siri"],
+          correct: 1,
+        },
+        {
+          question:
+            "What approach characterized AI development from 1990-2012?",
+          options: [
+            "Knowledge-based systems",
+            "Statistical approaches + subfield expertise",
+            "Early neural networks",
+            "Rule-based expert systems",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is a key challenge mentioned for robotics?",
+          options: [
+            "Reality is much harder than simulations",
+            "Lack of computational power",
+            "Insufficient algorithms",
+            "High cost of development",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What does a rational agent maximize?",
+          options: [
+            "Its computational efficiency",
+            "Its expected utility",
+            "Its learning speed",
+            "Its problem-solving capacity",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which of these is NOT listed as a course topic?",
+          options: [
+            "Fast search/planning",
+            "Adversarial and uncertain search",
+            "Bayes' nets",
+            "Quantum computing",
+          ],
+          correct: 3,
+        },
+        {
+          question: "What was McCulloch & Pitts' contribution to AI in 1943?",
+          options: [
+            "Turing Test",
+            "Boolean circuit model of brain",
+            "First neural network",
+            "Logic Theorist",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which technique is mentioned for game-playing AI agents?",
+          options: [
+            "Supervised learning",
+            "Reinforcement learning",
+            "Unsupervised learning",
+            "Transfer learning",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What aspect of AI does the course focus on regarding robotics?",
+          options: [
+            "Mechanical aspects",
+            "Methods for planning and control",
+            "Hardware design",
+            "Sensor technology",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is mentioned as a key characteristic of rational agents?",
+          options: [
+            "They perceive and act",
+            "They have human-like emotions",
+            "They can learn without data",
+            "They are always correct",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which of these is an example application of computer vision mentioned?",
+          options: [
+            "Playing Jeopardy",
+            "Describing images with captions",
+            "Translating languages",
+            "Driving safely on Telegraph Avenue",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does the course recommend as optional reading?",
+          options: [
+            "Turing's 'Computing Machinery and Intelligence'",
+            "Russell & Norvig's 'AI: A Modern Approach'",
+            "Samuel's papers on checkers",
+            "Deep Blue technical documentation",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the relationship between brains and intelligence according to the lecture?",
+          options: [
+            "Brains are necessary for true intelligence",
+            "Brains are to intelligence as wings are to flight",
+            "Brains are the only model for AI",
+            "Brains are perfectly rational systems",
+          ],
+          correct: 1,
+        },
+      ];
+
+      // DOM elements
+      const currentQuestionEl = document.getElementById("current-question");
+      const currentScoreEl = document.getElementById("current-score");
+      const questionTextEl = document.getElementById("question-text");
+      const optionsContainerEl = document.getElementById("options-container");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const resultsSection = document.getElementById("results-section");
+      const finalScoreEl = document.getElementById("final-score");
+      const scoreMessageEl = document.getElementById("score-message");
+      const restartBtn = document.getElementById("restart-btn");
+
+      // Quiz state
+      let currentQuestion = 0;
+      let score = 0;
+      let userAnswers = new Array(quizData.length).fill(null);
+
+      // Initialize quiz
+      function initQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        userAnswers.fill(null);
+        updateQuestion();
+        updateScore();
+        resultsSection.classList.remove("show");
+      }
+
+      // Update question display
+      function updateQuestion() {
+        const question = quizData[currentQuestion];
+        questionTextEl.textContent = question.question;
+
+        // Update options
+        optionsContainerEl.innerHTML = "";
+        question.options.forEach((option, index) => {
+          const optionEl = document.createElement("div");
+          optionEl.className = "option";
+          if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add("selected");
+          }
+          optionEl.textContent = option;
+          optionEl.dataset.value = index;
+          optionEl.addEventListener("click", selectOption);
+          optionsContainerEl.appendChild(optionEl);
+        });
+
+        // Update question counter
+        currentQuestionEl.textContent = currentQuestion + 1;
+
+        // Update button states
+        prevBtn.disabled = currentQuestion === 0;
+        nextBtn.textContent =
+          currentQuestion === quizData.length - 1 ? "Finish Quiz" : "Next";
+      }
+
+      // Update score display
+      function updateScore() {
+        currentScoreEl.textContent = score;
+      }
+
+      // Handle option selection
+      function selectOption(e) {
+        const selectedOption = e.target;
+        const selectedValue = parseInt(selectedOption.dataset.value);
+
+        // Remove selected class from all options
+        document.querySelectorAll(".option").forEach((option) => {
+          option.classList.remove("selected");
+        });
+
+        // Add selected class to clicked option
+        selectedOption.classList.add("selected");
+
+        // Store user's answer
+        userAnswers[currentQuestion] = selectedValue;
+
+        // Check if answer is correct
+        if (selectedValue === quizData[currentQuestion].correct) {
+          // Only add to score if this question wasn't already answered correctly
+          if (
+            userAnswers[currentQuestion] !== quizData[currentQuestion].correct
+          ) {
+            score++;
+            updateScore();
+          }
+        } else {
+          // If changing from correct to incorrect answer, decrease score
+          if (
+            userAnswers[currentQuestion] === quizData[currentQuestion].correct
+          ) {
+            score--;
+            updateScore();
+          }
+        }
+      }
+
+      // Navigate to next question
+      function nextQuestion() {
+        if (currentQuestion < quizData.length - 1) {
+          currentQuestion++;
+          updateQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      // Navigate to previous question
+      function prevQuestion() {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          updateQuestion();
+        }
+      }
+
+      // Show quiz results
+      function showResults() {
+        // Calculate final score
+        let finalScore = 0;
+        userAnswers.forEach((answer, index) => {
+          if (answer === quizData[index].correct) {
+            finalScore++;
+          }
+        });
+
+        // Update results display
+        finalScoreEl.textContent = `${finalScore}/${quizData.length}`;
+
+        // Set score message
+        if (finalScore >= 18) {
+          scoreMessageEl.textContent =
+            "Excellent! You have a strong understanding of AI concepts.";
+        } else if (finalScore >= 14) {
+          scoreMessageEl.textContent =
+            "Good job! You have a solid grasp of AI fundamentals.";
+        } else if (finalScore >= 10) {
+          scoreMessageEl.textContent =
+            "Not bad! Review the material to improve your knowledge.";
+        } else {
+          scoreMessageEl.textContent =
+            "Keep studying! Review the lecture summary and try again.";
+        }
+
+        // Show results section
+        resultsSection.classList.add("show");
+
+        // Scroll to results
+        resultsSection.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Event listeners
+      prevBtn.addEventListener("click", prevQuestion);
+      nextBtn.addEventListener("click", nextQuestion);
+      restartBtn.addEventListener("click", initQuiz);
+
+      // Initialize the quiz
+      initQuiz();
+    </script>
+  </body>
+</html>
